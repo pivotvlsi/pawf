@@ -1,0 +1,18 @@
+$version
+  PAWF Reference Testcase 07 - Non-Zero Start & Same-Timestamp Events
+$end
+$timescale 1ns $end
+$scope module t $end
+$var wire 1 ! a $end
+$var wire 1 " b $end
+$upscope $end
+$enddefinitions $end
+#500
+0!
+1"
+1!
+#500
+0"
+#501
+x!
+z"

@@ -1,0 +1,12 @@
+{
+  "name": "pivotvlsi-pawf-viewer",
+  "version": "1.0.0",
+  "description": "PivotVLSI PAWF Waveform Viewer (Electron + C++ Lazy-Load Engine)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

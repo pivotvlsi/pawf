@@ -1,0 +1,13 @@
+$version
+  PAWF Reference Testcase 06 - Zero-Transition Signals
+$end
+$timescale 1ns $end
+$scope module top $end
+$var wire 1 ! never_changes $end
+$var wire 8 " active $end
+$upscope $end
+$enddefinitions $end
+#0
+b10101010 "
+#25
+b01010101 "

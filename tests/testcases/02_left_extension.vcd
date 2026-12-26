@@ -1,0 +1,24 @@
+$version
+  PAWF Reference Testcase 02 - IEEE 1364 Left-Extension Rules
+$end
+$timescale 10ps $end
+$scope module top $end
+$var wire 8 a bus8 $end
+$var wire 5 b bus5 $end
+$upscope $end
+$enddefinitions $end
+#0
+b0 a
+b1 b
+#10
+b1 a
+bx b
+#20
+bx10 a
+bz01 b
+#30
+bZ a
+bX1 b
+#40
+b10110011 a
+b10101 b

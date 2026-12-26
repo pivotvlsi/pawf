@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PivotVLSI PAWF Viewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Row 1: Brand + Cursor Readout -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">PivotVLSI</span>
+      <span class="brand-sub">PAWF Viewer</span>
+      <span class="badge">C++ Lazy Engine</span>
+    </div>
+
+    <div class="cursor-readout">
+      <div class="cursor-chip t1"><span>T1</span><strong id="t1-readout">—</strong></div>
+      <div class="cursor-chip t2"><span>T2</span><strong id="t2-readout">—</strong></div>
+      <div class="cursor-chip dt"><span>ΔT</span><strong id="dt-readout">—</strong></div>
+    </div>
+  </header>
+
+  <!-- Row 2: Compact Icon-Only EDA Toolbar -->
+  <nav class="toolbar-bar">
+    <div class="tb-group">
+      <button id="btn-open" class="tb-btn icon-only primary" title="Open .pawf or .vcd file">📂</button>
+      <button id="btn-import-netlist" class="tb-btn icon-only" title="Import Netlist (.v, .sv, .spice)">📄</button>
+      <button id="btn-sample" class="tb-btn icon-only" title="Load Sample Testcase">⚡</button>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <div class="tb-group">
+      <button id="btn-zoom-in" class="tb-btn icon-only" title="Zoom In (+)">＋</button>
+      <button id="btn-zoom-out" class="tb-btn icon-only" title="Zoom Out (-)">−</button>
+      <button id="btn-zoom-fit" class="tb-btn icon-only" title="Zoom Fit (F)">⤢</button>
+      <button id="btn-zoom-range" class="tb-btn icon-only" title="Zoom to T1–T2 Range">↔</button>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <div class="tb-group">
+      <button id="btn-add-all" class="tb-btn icon-only" title="Add All Signals in Current Scope">⊞</button>
+      <button id="btn-clear-all" class="tb-btn icon-only" title="Clear All Active Signals">🗑</button>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <div class="tb-group">
+      <button id="btn-clear-cursors" class="tb-btn icon-only" title="Reset T1 & T2 Cursors">⊘</button>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <div class="tb-group">
+      <select id="radix-select" class="tb-select" title="Bus Display Radix">
+        <option value="hex" selected>0x</option>
+        <option value="bin">0b</option>
+        <option value="dec">10</option>
+        <option value="signed">±</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- Main Workspace: Full-Width Sub-Tabs (Waveform | Hierarchy | Signals | Netlist) -->
+  <main class="workspace" id="drop-zone">
+    <section class="main-tabs-area">
+      <div class="main-tab-bar">
+        <button id="tab-waveform" class="main-tab-btn active">
+          📈 Waveform <span id="active-count-badge" class="pill">0</span>
+        </button>
+        <button id="tab-hierarchy-signals" class="main-tab-btn">
+          🌳 Hierarchy &amp; Signals <span id="sig-count-badge" class="pill">0</span>
+        </button>
+        <button id="tab-netlist" class="main-tab-btn">
+          📄 Netlist <span id="netlist-count-badge" class="pill">0</span>
+        </button>
+      </div>
+
+      <!-- Sub-Tab 1: Waveform Viewer -->
+      <div id="panel-waveform" class="main-tab-panel active">
+        <div class="viewer-pane">
+          <div class="signal-list-col">
+            <div class="col-header">
+              <span>Active Signals</span>
+              <span>Value @ T1</span>
+            </div>
+            <div id="active-signals" class="active-signals"></div>
+          </div>
+          <div class="canvas-col">
+            <canvas id="wave-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 2: Hierarchy & Signals (Split View) -->
+      <div id="panel-hierarchy-signals" class="main-tab-panel">
+        <div class="hs-split">
+          <div class="hs-left">
+            <div class="subtab-toolbar">
+              <span>Hierarchy <span id="scope-count-badge" class="pill">0</span></span>
+              <button id="btn-all-scopes" class="mini-btn">All Scopes</button>
+            </div>
+            <div id="hierarchy-tree" class="scroll-list subtab-body">
+              <div class="empty-hint">Open a <code>.pawf</code> or <code>.vcd</code> file, or drop it anywhere.</div>
+            </div>
+          </div>
+          <div class="hs-right">
+            <div class="subtab-toolbar">
+              <input id="sig-search" class="subtab-search" type="text"
+                placeholder="Filter signals by name or path..." />
+              <span class="scope-chip">Scope: <strong id="signals-scope-info">All Scopes</strong></span>
+              <button id="btn-scope-reset" class="mini-btn">Reset</button>
+            </div>
+            <div id="signal-browser" class="scroll-list subtab-body">
+              <div class="empty-hint">No signals loaded.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 4: Netlist -->
+      <div id="panel-netlist" class="main-tab-panel">
+        <div class="subtab-toolbar">
+          <span id="netlist-file-label">No netlist imported</span>
+          <button id="btn-netlist-import-inline" class="tb-btn">📄 Import Netlist</button>
+        </div>
+        <div id="netlist-view" class="scroll-list netlist-view">
+          <div class="empty-hint">Click <b>Import Netlist</b> in the toolbar to load a <code>.v</code>,
+            <code>.sv</code>, or <code>.spice</code> netlist.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status-file">No file loaded</span>
+    <span id="status-meta">Timescale: —</span>
+    <span id="status-lazy">Lazy Cache: 0 / 0 signals decoded</span>
+    <span id="status-perf">C++ Engine: idle</span>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>

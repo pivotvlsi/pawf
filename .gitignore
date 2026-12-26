@@ -1,0 +1,6 @@
+# Dependencies (too large for GitHub; run `cd electron && npm install`)
+electron/node_modules/
+
+# Temporary test artifacts
+tests/tmp_*/
+*.pawfc

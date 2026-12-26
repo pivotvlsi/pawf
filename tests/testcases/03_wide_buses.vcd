@@ -1,0 +1,33 @@
+$version
+  PAWF Reference Testcase 03 - Bit-Width Boundaries & Wide Buses
+$end
+$timescale 1ns $end
+$scope module widths $end
+$var wire 1 a w1 $end
+$var wire 4 b w4 $end
+$var wire 5 c w5 $end
+$var wire 8 d w8 $end
+$var wire 9 e w9 $end
+$var wire 32 f w32 $end
+$var wire 64 g w64 $end
+$var wire 130 h w130 $end
+$upscope $end
+$enddefinitions $end
+#0
+1a
+b10xz b
+b1z0x1 c
+b1100xxzz d
+b101010101 e
+b1111000010100101xxxxzzzz00111100 f
+b10101010101010101111000011110000xxxxzzzz010101011100110000110011 g
+b101111111111111111111111111111111111111111111111111111111111111111xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz h
+#100
+0a
+b0101 b
+b00000 c
+b00000000 d
+b000000000 e
+b0 f
+bx g
+bz h

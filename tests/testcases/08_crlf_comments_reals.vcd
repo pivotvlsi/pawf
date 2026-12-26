@@ -1,0 +1,23 @@
+$comment
+  Header comment with CRLF and real values
+$end
+$timescale
+  100 ps
+$end
+$scope module crlf_top $end
+$var wire 1 ! a $end
+$var real 64 $ voltage $end
+$upscope $end
+$enddefinitions $end
+$comment body comment $end
+$dumpall
+0!
+r1.25 $
+$end
+$dumpoff
+$end
+$dumpon
+$end
+#10
+1!
+R3.30 $
